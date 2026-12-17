@@ -170,6 +170,10 @@ lvgl:
             pad_all: 8
             one_line: true
             max_length: 200
+            on_ready:
+              - lambda: glaze::view.finish_edit(id(edit_value));
+            on_cancel:
+              - lambda: glaze::view.back();
         - obj:
             id: location_matches
             x: "${screen_inset}"
@@ -192,10 +196,6 @@ lvgl:
             mode: TEXT_LOWER
             textarea: edit_value
             items: {styles: key_style}
-            on_ready:
-              - lambda: glaze::view.finish_edit(id(edit_value));
-            on_cancel:
-              - lambda: glaze::view.back();
     - !include
       file: numeric-editor.yaml
       vars:
