@@ -49,7 +49,11 @@
     lv_dropdown_set_selected(picker, 1);
     lv_obj_send_event(picker, LV_EVENT_VALUE_CHANGED, nullptr);
     if (id(chosen_ssid) != "Workshop" || lv_keyboard_get_mode(id(wifi_keyboard)->obj) != LV_KEYBOARD_MODE_TEXT_LOWER) exit(63);
-    lv_obj_send_event(id(wifi_keyboard)->obj, LV_EVENT_CANCEL, nullptr);
+- script.execute: {id: tap_screen, x: 30, y: 292}  # Keyboard Cancel
+- script.wait: tap_screen
+- lambda: |-
+    auto *picker = id(network_list)->obj;
+    char ssid[33]{};
     lv_dropdown_get_selected_str(picker, ssid, sizeof(ssid));
     if (lv_screen_active() != id(networks_page)->obj || id(connected_ssid) != "Studio Wi-Fi" ||
         !id(chosen_ssid).empty() || lv_dropdown_get_text(picker) || strcmp(ssid, "Studio Wi-Fi")) exit(63);
@@ -70,7 +74,8 @@
     lv_dropdown_set_selected(picker, 1);
     lv_obj_send_event(picker, LV_EVENT_VALUE_CHANGED, nullptr);
     lv_textarea_set_text(id(wifi_password), "studio");
-    lv_obj_send_event(id(wifi_connect), LV_EVENT_CLICKED, nullptr);
+- script.execute: {id: tap_screen, x: 445, y: 292}  # Keyboard OK
+- script.wait: tap_screen
 - delay: 550ms
 - lambda: |-
     if (id(connected_ssid) != "Workshop" || *lv_textarea_get_text(id(wifi_password))) exit(38);

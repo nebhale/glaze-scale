@@ -127,6 +127,14 @@ password, and default Wi-Fi credentials. Run `make firmware` to build or `esphom
 the device IP. `make check-firmware` cross-compiles the same target with a
 reserved test hostname and example credentials.
 
+If you use the Home Assistant package, upgrade Home Assistant to 2026.9.0
+or later before installing firmware built with ESPHome 2026.12.
+
+ESPHome 2026.12 preserves calibration, brightness and the screen timeout on
+upgrade. A downgrade to 2026.11 or earlier can reset all three. After a
+rollback, check the display settings and verify zero and a known mass before
+saving any weights. Recalibrate if necessary.
+
 On first boot the scale tries `wifi_ssid` from your ESPHome secrets.
 At the studio, open **Settings → Connection**, select the network, and enter
 its password. ESPHome remembers that selection across ordinary restarts.
